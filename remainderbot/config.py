@@ -45,7 +45,7 @@ class Config:
     # agents get unrestricted tool access on the VPS (the VPS is the sandbox, 4.1);
     # set AGENT_FULL_ACCESS=0 for a local dry run to keep the CLI's own sandbox on
     agent_full_access: bool = True
-    claude_model: str = "claude-opus-5-5"
+    claude_model: str = "claude-opus-5-6"
     claude_fallback_model: str = "claude-sonnet-5-5"
     codex_model: str = "gpt-6.2-astra"
     # what the snapshot reads; a relative path is relative to repo_dir
@@ -68,7 +68,7 @@ class Config:
             deadline_buffer_minutes=_env_int("DEADLINE_BUFFER_MINUTES", 15),
             finalize_minutes=_env_int("FINALIZE_MINUTES", 10),
             agent_full_access=_env_bool("AGENT_FULL_ACCESS", True),
-            claude_model=os.environ.get("CLAUDE_MODEL", "claude-opus-5-5"),
+            claude_model=os.environ.get("CLAUDE_MODEL", "claude-opus-5-6"),
             claude_fallback_model=os.environ.get("CLAUDE_FALLBACK_MODEL", "claude-sonnet-5-5"),
             codex_model=os.environ.get("CODEX_MODEL", "gpt-6.2-astra"),
             sources_file=os.environ.get("SOURCES_FILE") or "sources.toml",

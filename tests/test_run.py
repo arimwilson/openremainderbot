@@ -41,13 +41,13 @@ class Render(unittest.TestCase):
         self.assertIn("workspace-write", c)
 
     def test_chat_command_claude(self):
-        line = run.chat_command("claude", "20260923-1449-claude", "claude-opus-5-5", "xhigh")
-        self.assertEqual(line, "gh pr checkout run/20260923-1449-claude && claude --model claude-opus-5-5 --effort xhigh "
+        line = run.chat_command("claude", "20260923-1449-claude", "claude-opus-5-6", "xhigh")
+        self.assertEqual(line, "gh pr checkout run/20260923-1449-claude && claude --model claude-opus-5-6 --effort xhigh "
                          "'This is remainderbot run 20260923-1449-claude. Read runs/20260923-1449-claude/README.md, "
                          "prompt.md and run.json, then the log under runs/20260923-1449-claude/log/ if it is there, "
                          "and take my questions.'")
         self.assertEqual(shlex.split(line.split(" && ", 1)[1])[:5],
-                         ["claude", "--model", "claude-opus-5-5", "--effort", "xhigh"])
+                         ["claude", "--model", "claude-opus-5-6", "--effort", "xhigh"])
 
     def test_chat_command_codex_quotes_the_toml_override(self):
         line = run.chat_command("codex", "20260919-1200-codex", "gpt-6.2-astra", "xhigh")
